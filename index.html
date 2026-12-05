@@ -154,37 +154,17 @@
 
   .verse-head{
     display:flex;
-    align-items:flex-start;
-    gap:1rem;
+    flex-direction:column;
+    align-items:center;
     width:100%;
     background:none;
     border:0;
     padding:0;
-    text-align:left;
+    text-align:center;
     cursor:pointer;
     font:inherit;
     color:inherit;
   }
-  .verse-num{
-    flex:0 0 auto;
-    width:1.5rem;
-    height:1.5rem;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:'Fraunces', serif;
-    font-size:1.rem;
-    font-weight:500;
-    color:#fff;
-    transition:transform 0.25s ease;
-  }
-  .verse[data-n="1"] .verse-num{background:var(--gold-1);}
-  .verse[data-n="2"] .verse-num{background:var(--gold-2);}
-  .verse[data-n="3"] .verse-num{background:var(--gold-3);}
-  .verse[data-n="4"] .verse-num{background:var(--gold-4);}
-
-  .verse-text{flex:1 1 auto; padding-top:0.15rem;}
   .verse-text p{
     margin:0;
     font-family:'Fraunces', serif;
@@ -192,9 +172,7 @@
     line-height:1.5;
   }
   .verse-toggle-label{
-    flex:0 0 auto;
-    margin-left:auto;
-    padding-top:0.6rem;
+    padding-top:0.35rem;
     font-size:0.78rem;
     color:var(--ash);
     white-space:nowrap;
@@ -205,13 +183,12 @@
     margin-left:0.15rem;
   }
   .verse-head[aria-expanded="true"] .verse-toggle-icon{transform:rotate(45deg);}
-  .verse-head[aria-expanded="true"] .verse-num{transform:scale(1.06);}
 
   .biblestudy{
     display:grid;
     grid-template-rows:0fr;
     transition:grid-template-rows 0.35s ease;
-    margin-left:3.5rem;
+    text-align:left;
   }
   .biblestudy-inner{overflow:hidden;}
   .verse-head[aria-expanded="true"] + .biblestudy{grid-template-rows:1fr;}
@@ -429,8 +406,6 @@
   /* small screens */
   @media (max-width:420px){
     .stanza p, .verse-text p{font-size:1.14rem;}
-    .verse-num{width:2.2rem; height:2.2rem; font-size:0.95rem;}
-    .biblestudy{margin-left:0;}
     .hero{padding:4rem 1.2rem 5.2rem;}
   }
 </style>
@@ -486,7 +461,6 @@
 
     <article class="verse" data-n="1">
       <button class="verse-head" aria-expanded="false" aria-controls="biblestudy-1">
-        <span class="verse-num">1</span>
         <span class="verse-text">
           <p>"Sit me down.<br>Open my ears.<br>Correct all lies with<br>Your Truth, Love, and Hope.<br>Then where are my fears?<!--<br>My Father dries my tears.--></p>
         </span>
@@ -513,7 +487,6 @@
 
     <article class="verse" data-n="2">
       <button class="verse-head" aria-expanded="false" aria-controls="biblestudy-2">
-        <span class="verse-num">2</span>
         <span class="verse-text">
           <p>Draw me out.<br>Open my eyes.<br>Point&nbsp;&nbsp;Out&nbsp;&nbsp;Every&nbsp;&nbsp;Gift<br>And every enemy's demise.<br>Here my thankfulness lies.<!--<br>My eyes look up to the skies.--></p>
         </span>
@@ -538,7 +511,6 @@
 
     <article class="verse" data-n="3">
       <button class="verse-head" aria-expanded="false" aria-controls="biblestudy-3">
-        <span class="verse-num">3</span>
         <span class="verse-text">
           <p>Lift my head.<br>Loosen my tongue<br>To sing out of<br>All Your good! All Your glory!<br>Finally, my heart feels the sun.</p>
         </span>
@@ -568,7 +540,6 @@
 
     <article class="verse" data-n="4">
       <button class="verse-head" aria-expanded="false" aria-controls="biblestudy-4">
-        <span class="verse-num">4</span>
         <span class="verse-text">
           <p>Stand me up.<br>My mind now employ.<br>Stretch my creativity to demonstrate<br>Your <em>great Love</em> for those around me.<br>To love like Christ brings fullness of joy."</p>
         </span>
