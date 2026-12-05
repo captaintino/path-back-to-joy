@@ -437,6 +437,19 @@
   }
   .contact button[type=submit]:hover{background:var(--rain-2);}
   .contact button[type=submit]:focus-visible{outline:2px solid var(--gold-3); outline-offset:3px;}
+  .send-options{margin:1.2rem 0 0; padding:1rem 1.1rem; background:var(--parchment-deep); border-radius:var(--radius);}
+  .send-options[hidden]{display:none;}
+  .send-title{margin:0 0 0.7rem; font-size:0.95rem; color:#3a3428; font-weight:600;}
+  .send-title:focus{outline:none;}
+  .send-buttons{display:flex; flex-wrap:wrap; gap:0.5rem;}
+  .send-btn{
+    font:inherit; font-size:0.9rem; cursor:pointer; text-decoration:none; color:var(--ink);
+    background:#fffdf7; border:1px solid var(--line); border-radius:999px; padding:0.45rem 1rem;
+  }
+  .send-btn:hover{border-color:var(--gold-3);}
+  .send-btn:focus-visible{outline:2px solid var(--gold-3); outline-offset:2px;}
+  .send-status{margin:0.7rem 0 0; font-size:0.85rem; color:#3a3428; min-height:1.2em;}
+  .send-status:empty{display:none;}
   .contact .fallback{font-size:0.82rem; color:var(--ash); margin:1rem 0 0;}
   .contact .fallback a{color:var(--ink);}
 
@@ -659,7 +672,17 @@
         <textarea id="contact-message" name="message" required></textarea>
       </div>
       <button type="submit">Send message</button>
-      <p class="fallback">This opens your email app with your message ready to send. You can also write to <a href="mailto:thepathbacktojoy.contact@gmail.com">thepathbacktojoy.contact@gmail.com</a>.</p>
+      <div class="send-options" id="send-options" hidden>
+        <p class="send-title" id="send-title" tabindex="-1">How would you like to send it?</p>
+        <div class="send-buttons">
+          <a class="send-btn" id="send-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+          <a class="send-btn" id="send-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+          <a class="send-btn" id="send-mailto" href="#">Email app</a>
+          <button type="button" class="send-btn" id="send-copy">Copy message</button>
+        </div>
+        <p class="send-status" id="send-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fallback">Your message isn't sent from this page. You'll send it from your own email. You can also write directly to <a href="mailto:thepathbacktojoy.contact@gmail.com">thepathbacktojoy.contact@gmail.com</a>.</p>
     </form>
   </section>
 
@@ -776,15 +799,58 @@
   var form = document.getElementById("contact-form");
   if(!form) return;
   var to = "thepathbacktojoy.contact@gmail.com";
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
+  var panel = document.getElementById("send-options");
+  var title = document.getElementById("send-title");
+  var status = document.getElementById("send-status");
+  var gmail = document.getElementById("send-gmail");
+  var outlook = document.getElementById("send-outlook");
+  var mailto = document.getElementById("send-mailto");
+  var copyBtn = document.getElementById("send-copy");
+  var subject = "", body = "";
+  var enc = encodeURIComponent;
+
+  function build(){
     var msg = form.message.value.trim();
-    if(!msg){ form.message.focus(); return; }
     var topic = (form.querySelector('input[name="topic"]:checked') || {}).value || "A message";
     var name = form.name.value.trim();
-    var subject = "The Path Back to Joy \u2014 " + topic + (name ? " from " + name : "");
-    var body = msg + (name ? "\n\n\u2014 " + name : "");
-    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    subject = "The Path Back to Joy — " + topic + (name ? " from " + name : "");
+    body = msg + (name ? "\n\n— " + name : "");
+    gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) + "&su=" + enc(subject) + "&body=" + enc(body);
+    outlook.href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(to) + "&subject=" + enc(subject) + "&body=" + enc(body);
+    mailto.href = "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body);
+    return msg;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!build()){ form.message.focus(); return; }
+    status.textContent = "";
+    panel.hidden = false;
+    title.focus();
+  });
+
+  // Keep the links current if the visitor edits after opening the options.
+  form.addEventListener("input", function(){ if(!panel.hidden) build(); });
+  form.addEventListener("change", function(){ if(!panel.hidden) build(); });
+
+  mailto.addEventListener("click", function(){
+    status.textContent = "If nothing opened, your device has no email app set up. Try Gmail, Outlook, or Copy message.";
+  });
+
+  copyBtn.addEventListener("click", function(){
+    build();
+    var text = "To: " + to + "\nSubject: " + subject + "\n\n" + body;
+    function done(){ status.textContent = "Copied. Paste it into a new email to " + to + "."; }
+    function fail(){ status.textContent = "Couldn't copy automatically. Please email " + to + " directly."; }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch(err){ fail(); }
+      document.body.removeChild(ta);
+    }
   });
 })();
 </script>
