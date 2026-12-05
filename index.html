@@ -406,39 +406,15 @@
   .next-steps li{margin:0 0 1.2rem; font-size:1.04rem; color:#3a3428;}
 
   /* ---------- Contact ---------- */
-  .contact{padding:2.4rem 0 1rem; border-top:1px solid var(--line);}
-  .contact h2{font-family:'Karla', sans-serif; font-size:1.04rem; font-weight:600; font-style:normal; color:#3a3428; margin:0 0 0.4rem;}
-  .contact .lede{margin:0 0 1.4rem; font-size:1.04rem; color:#3a3428;}
-  .contact fieldset{border:0; margin:0 0 1.1rem; padding:0;}
-  .contact legend, .contact label.field{
-    display:block; font-size:0.82rem; letter-spacing:0.02em; color:var(--ash); margin:0 0 0.45rem; padding:0;
+  footer .contact{font-size:0.82rem; color:var(--ash); margin:0 0 1.4rem;}
+  footer .contact a{color:var(--ash); text-underline-offset:2px;}
+  footer .contact a:hover{color:var(--ink);}
+  .copy-email{
+    font:inherit; color:var(--ash); background:none; border:0; padding:0; margin-left:0.35rem;
+    cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px;
   }
-  .topics{display:flex; flex-wrap:wrap; gap:0.5rem;}
-  .topics input{position:absolute; opacity:0; pointer-events:none;}
-  .topics label{
-    cursor:pointer; font-size:0.9rem; padding:0.4rem 0.85rem;
-    border:1px solid var(--line); border-radius:999px; background:var(--parchment);
-    transition:background .15s ease, border-color .15s ease;
-  }
-  .topics input:checked + label{background:var(--parchment-deep); border-color:var(--gold-3);}
-  .topics input:focus-visible + label{outline:2px solid var(--gold-3); outline-offset:2px;}
-  .contact .row{margin:0 0 1.1rem;}
-  .contact input[type=text], .contact textarea{
-    width:100%; font:inherit; font-size:0.98rem; color:var(--ink);
-    background:#fffdf7; border:1px solid var(--line); border-radius:var(--radius);
-    padding:0.6rem 0.75rem;
-  }
-  .contact textarea{min-height:8rem; resize:vertical;}
-  .contact input[type=text]:focus, .contact textarea:focus{outline:2px solid var(--gold-3); outline-offset:1px; border-color:var(--gold-3);}
-  .contact button[type=submit]{
-    font:inherit; font-size:0.95rem; cursor:pointer;
-    background:var(--ink); color:var(--parchment); border:0; border-radius:var(--radius);
-    padding:0.65rem 1.3rem;
-  }
-  .contact button[type=submit]:hover{background:var(--rain-2);}
-  .contact button[type=submit]:focus-visible{outline:2px solid var(--gold-3); outline-offset:3px;}
-  .contact .fallback{font-size:0.82rem; color:var(--ash); margin:1rem 0 0;}
-  .contact .fallback a{color:var(--ink);}
+  .copy-email:hover{color:var(--ink);}
+  .copy-email:focus-visible{outline:2px solid var(--gold-3); outline-offset:2px;}
 
   footer{
     padding:2.6rem 0 3.5rem;
@@ -638,35 +614,11 @@
     </details>
   </section>
 
-  <section class="contact" id="contact">
-    <h2>Contact me</h2>
-    <p class="lede">Found a problem on the page, have a question, or just want to say something? I'd love to hear from you.</p>
-    <form id="contact-form" novalidate>
-      <fieldset>
-        <legend>What's this about?</legend>
-        <div class="topics">
-          <input type="radio" name="topic" id="topic-message" value="A message" checked><label for="topic-message">Just a message</label>
-          <input type="radio" name="topic" id="topic-question" value="A question"><label for="topic-question">A question</label>
-          <input type="radio" name="topic" id="topic-issue" value="Reporting an issue"><label for="topic-issue">Report an issue</label>
-        </div>
-      </fieldset>
-      <div class="row">
-        <label class="field" for="contact-name">Your name (optional)</label>
-        <input type="text" id="contact-name" name="name" autocomplete="name">
-      </div>
-      <div class="row">
-        <label class="field" for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" required></textarea>
-      </div>
-      <button type="submit">Send message</button>
-      <p class="fallback">This opens your email app with your message ready to send. You can also write to <a href="mailto:thepathbacktojoy.contact@gmail.com">thepathbacktojoy.contact@gmail.com</a>.</p>
-    </form>
-  </section>
-
 </div>
 
 <footer>
   <p class="sign">— J. Ashley Carroll</p>
+  <p class="contact" id="contact">Questions, issues, or just a note: <a href="mailto:thepathbacktojoy.contact@gmail.com">thepathbacktojoy.contact@gmail.com</a><button type="button" class="copy-email" data-email="thepathbacktojoy.contact@gmail.com">copy</button></p>
   <p class="esv-note">Scripture quotations marked ESV are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), copyright &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. References shown without an ESV excerpt link out to Bible Gateway for the full ESV text.</p>
 </footer>
 
@@ -773,18 +725,20 @@
 
 <script>
 (function(){
-  var form = document.getElementById("contact-form");
-  if(!form) return;
-  var to = "thepathbacktojoy.contact@gmail.com";
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var msg = form.message.value.trim();
-    if(!msg){ form.message.focus(); return; }
-    var topic = (form.querySelector('input[name="topic"]:checked') || {}).value || "A message";
-    var name = form.name.value.trim();
-    var subject = "The Path Back to Joy \u2014 " + topic + (name ? " from " + name : "");
-    var body = msg + (name ? "\n\n\u2014 " + name : "");
-    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  var btn = document.querySelector(".copy-email");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    var email = btn.getAttribute("data-email");
+    function done(){ btn.textContent = "copied"; setTimeout(function(){ btn.textContent = "copy"; }, 1800); }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(email).then(done, function(){});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { if(document.execCommand("copy")) done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
   });
 })();
 </script>
