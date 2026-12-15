@@ -264,8 +264,7 @@
 
   /* Launcher: one combined button, study on the left, version on the right */
   .study-launch{
-    border-top:1px solid var(--line); padding-top:1.8rem;
-    display:flex; justify-content:center; min-height:5.2rem;
+    padding-top:2.2rem; display:flex; justify-content:center; min-height:5.6rem;
   }
   .study-bar{
     display:inline-flex; align-items:stretch;
@@ -283,23 +282,37 @@
   .sb-plus{font-size:1.3rem; line-height:1; color:var(--ash); transition:transform .25s ease;}
   .studying-page .sb-plus{transform:rotate(45deg);}
   .sb-ver{position:relative; display:flex; align-items:center; border-left:1px solid #d8c89c; border-radius:0 999px 999px 0;}
-  .sb-ver select{
+  .sb-ver select, .sb-ver-btn{
     -webkit-appearance:none; appearance:none; background:none; border:0; cursor:pointer;
     font:inherit; font-weight:700; font-size:0.86rem; letter-spacing:0.06em; color:var(--gold-4);
     padding:0.85rem 2.1rem 0.85rem 1.05rem; border-radius:0 999px 999px 0;
   }
   .sb-ver .chev{position:absolute; right:0.85rem; width:11px; height:11px; color:var(--gold-4); pointer-events:none;}
   .sb-toggle:hover, .sb-ver:hover{background:rgba(203,150,71,0.13);}
-  .sb-toggle:focus-visible, .sb-ver select:focus-visible{outline:2px solid var(--gold-3); outline-offset:-3px;}
+  /* Computers: a parchment menu instead of the browser's white dropdown list */
+  .sb-ver-btn{display:none;}
+  .custom-ver .sb-ver select{display:none;}
+  .custom-ver .sb-ver-btn{display:block;}
+  .sb-menu{
+    position:absolute; right:0; bottom:calc(100% + 10px); min-width:13.5rem; margin:0; padding:0.35rem; list-style:none;
+    background:var(--parchment); border:1px solid #d8c89c; border-radius:14px;
+    box-shadow:0 16px 36px rgba(23,27,38,0.22); z-index:90; animation:menuIn .16s ease;
+  }
+  .sb-menu[hidden]{display:none;}
+  .sb-menu li{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.55rem 0.75rem; border-radius:9px; cursor:pointer; color:#3a3428; outline:0;}
+  .sb-menu li b{display:block; font-size:0.88rem; letter-spacing:0.06em; color:var(--gold-4);}
+  .sb-menu li small{display:block; font-size:0.78rem; color:var(--ash); margin-top:0.1rem;}
+  .sb-menu li:hover, .sb-menu li:focus{background:rgba(203,150,71,0.13);}
+  .sb-menu li[aria-selected="true"]::after{content:"\2713"; color:var(--gold-4); font-weight:700;}
+  @keyframes menuIn{from{opacity:0; transform:translateY(6px);}}
+  .sb-toggle:focus-visible, .sb-ver select:focus-visible, .sb-ver-btn:focus-visible{outline:2px solid var(--gold-3); outline-offset:-3px;}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
   .study-bar.floating{
     position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom));
     transform:translateX(-50%);
     box-shadow:0 12px 32px rgba(23,27,38,0.24), 0 1px 0 rgba(255,255,255,0.7) inset;
-    animation:barIn .35s ease;
   }
-  @keyframes barIn{from{opacity:0; transform:translate(-50%,18px);}}
-  .studying-page footer{padding-bottom:7rem;}
+  footer{padding-bottom:7rem !important;}
 
   /* Study blocks are hidden until study mode */
   .verses .study, .verses .study-final, .verses .study-hint{display:none;}
@@ -477,6 +490,13 @@
     <p class="sign">— J. Ashley Carroll, <span class="ref" data-ref="Psalm 40">Psalm 40</span></p>
   </section>
 
+  <div class="study-launch">
+    <div class="study-bar" id="studybar">
+      <button type="button" class="sb-toggle" id="sb-toggle" aria-pressed="false" aria-controls="verses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.6 4 4.8v13.4c3.9-.2 6.3.4 8 1.7 1.7-1.3 4.1-1.9 8-1.7V4.8c-3.9-.2-6.3.4-8 1.7z"/><path d="M12 6.5v13.4"/></svg><span id="sb-label">Bible Study</span><span class="sb-plus" aria-hidden="true">+</span></button>
+      <div class="sb-ver"><select id="ver" aria-label="Bible version"><option value="ESV">ESV</option><option value="KJV">KJV</option></select><button type="button" class="sb-ver-btn" id="ver-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ver-menu" aria-label="Bible version: ESV"><span id="ver-cur">ESV</span></button><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><ul class="sb-menu" id="ver-menu" role="listbox" aria-label="Bible version" tabindex="-1" hidden><li role="option" data-v="ESV" tabindex="-1"><span><b>ESV</b><small>English Standard Version</small></span></li><li role="option" data-v="KJV" tabindex="-1"><span><b>KJV</b><small>King James Version</small></span></li></ul></div>
+    </div>
+  </div>
+
   <section class="poem-intro">
     <h1>The Path Back to Joy</h1>
 
@@ -515,12 +535,6 @@
     <div class="psalm">
       <p class="ref-label"><span class="ref" data-ref="Psalm 16:11">Psalm 16:11</span></p>
       <p class="verse">You make known to me the path of life; In Your presence there is fullness of joy&hellip;</p>
-    </div>
-    <div class="study-launch">
-      <div class="study-bar" id="studybar">
-        <button type="button" class="sb-toggle" id="sb-toggle" aria-pressed="false" aria-controls="verses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.6 4 4.8v13.4c3.9-.2 6.3.4 8 1.7 1.7-1.3 4.1-1.9 8-1.7V4.8c-3.9-.2-6.3.4-8 1.7z"/><path d="M12 6.5v13.4"/></svg><span id="sb-label">Bible Study</span><span class="sb-plus" aria-hidden="true">+</span></button>
-        <label class="sb-ver"><span class="sr">Bible version</span><select id="ver"><option value="ESV">ESV</option><option value="KJV">KJV</option></select><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
-      </div>
     </div>
   </section>
 
@@ -663,7 +677,63 @@ window.KJV_URL = "kjv.json";</script>
     version = ver.value;
     if (version === "KJV") loadKJV();
     try { localStorage.setItem("ptj-version", version); } catch(e){}
+    syncVer();
   });
+
+  /* On computers, a styled menu replaces the browser's dropdown list (touch devices keep their own). */
+  var verBtn = document.getElementById("ver-btn"), verMenu = document.getElementById("ver-menu");
+  var verOpts = [].slice.call(verMenu.querySelectorAll("li"));
+  function syncVer(){
+    document.getElementById("ver-cur").textContent = ver.value;
+    verBtn.setAttribute("aria-label", "Bible version: " + ver.value);
+    verOpts.forEach(function(li){ li.setAttribute("aria-selected", li.getAttribute("data-v") === ver.value ? "true" : "false"); });
+  }
+  function openMenu(){
+    verMenu.hidden = false; verBtn.setAttribute("aria-expanded", "true");
+    (verOpts.filter(function(li){ return li.getAttribute("data-v") === ver.value; })[0] || verOpts[0]).focus();
+  }
+  function closeMenu(refocus){
+    if (verMenu.hidden) return;
+    verMenu.hidden = true; verBtn.setAttribute("aria-expanded", "false");
+    if (refocus) verBtn.focus();
+  }
+  function choose(v){
+    if (ver.value !== v){ ver.value = v; ver.dispatchEvent(new Event("change")); }
+    closeMenu(true);
+  }
+  if (hoverable){
+    bar.classList.add("custom-ver");
+    verBtn.addEventListener("click", function(){ verMenu.hidden ? openMenu() : closeMenu(false); });
+    verBtn.addEventListener("keydown", function(e){
+      if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); openMenu(); }
+    });
+    verOpts.forEach(function(li){ li.addEventListener("click", function(){ choose(li.getAttribute("data-v")); }); });
+    verMenu.addEventListener("keydown", function(e){
+      var i = verOpts.indexOf(document.activeElement);
+      if (e.key === "ArrowDown"){ e.preventDefault(); verOpts[(i + 1) % verOpts.length].focus(); }
+      else if (e.key === "ArrowUp"){ e.preventDefault(); verOpts[(i - 1 + verOpts.length) % verOpts.length].focus(); }
+      else if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (i >= 0) choose(verOpts[i].getAttribute("data-v")); }
+      else if (e.key === "Escape"){ e.preventDefault(); closeMenu(true); }
+      else if (e.key === "Tab"){ closeMenu(false); }
+    });
+    document.addEventListener("mousedown", function(e){ if (!e.target.closest(".sb-ver")) closeMenu(false); });
+  }
+  syncVer();
+
+  /* The button starts between the intro and the poem title. Once that spot scrolls up past the
+     bottom of the screen, it stays docked at the bottom; scrolling back up, it rejoins its spot. */
+  var launch = document.querySelector(".study-launch");
+  var safe = document.createElement("div");
+  safe.style.cssText = "position:fixed;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+  document.body.appendChild(safe);
+  function dockBar(){
+    var spot = launch.getBoundingClientRect().top + parseFloat(getComputedStyle(launch).paddingTop);
+    var dockAt = window.innerHeight - Math.max(14, safe.offsetHeight) - bar.offsetHeight;
+    bar.classList.toggle("floating", spot < dockAt);
+  }
+  window.addEventListener("scroll", dockBar, {passive:true});
+  window.addEventListener("resize", dockBar);
+  dockBar();
 
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
   function gw(ref){ return "https://www.biblegateway.com/passage/?search=" + encodeURIComponent(ref) + "&version=" + version; }
@@ -839,7 +909,6 @@ window.KJV_URL = "kjv.json";</script>
     verses.classList.add("studying");
     toggle.setAttribute("aria-pressed", "true");
     label.textContent = "Close Bible Study";
-    bar.classList.add("floating");
     if (STUDY.onOpen) STUDY.onOpen();
     if (STUDY.layout) STUDY.layout();
     var first = verses.querySelector(".study-hint");
@@ -862,7 +931,6 @@ window.KJV_URL = "kjv.json";</script>
     verses.classList.remove("studying");
     toggle.setAttribute("aria-pressed", "false");
     label.textContent = "Bible Study";
-    bar.classList.remove("floating");
     if (STUDY.onClose) STUDY.onClose();
     if (anchor) window.scrollTo({top:anchor.getBoundingClientRect().top + window.scrollY - 60});
   }
