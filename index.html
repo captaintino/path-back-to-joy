@@ -209,10 +209,10 @@
   .modal-esv{margin-top:0.9rem; font-size:0.76rem; color:var(--ash);}
 
   /* ---------- Closing ---------- */
-  .closing{padding:2.6rem 0 1.4rem;}
+  .closing{padding:2.6rem 0 0;}
   .psalm{
     text-align:center;
-    margin:0 0 2.4rem;
+    margin:0;
   }
   .psalm p.ref-label{
     font-size:0.78rem; letter-spacing:0.02em; color:var(--ash); margin:0 0 0.7rem;
@@ -242,7 +242,7 @@
   .copy-email:focus-visible{outline:2px solid var(--gold-3); outline-offset:2px;}
 
   footer{
-    padding:2.6rem 0 3.5rem;
+    padding:1.6rem 0 3.5rem;
     text-align:center;
   }
   footer .sign{
@@ -667,6 +667,7 @@ window.KJV_URL = "kjv.json";</script>
   var ver = document.getElementById("ver");
   var hint = document.querySelector(".study-hint");
   var hoverable = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var touchFirst = window.matchMedia("(pointer:coarse)").matches;
 
   /* ---------------- Bible version ---------------- */
   var version = "ESV";
@@ -701,7 +702,7 @@ window.KJV_URL = "kjv.json";</script>
     if (ver.value !== v){ ver.value = v; ver.dispatchEvent(new Event("change")); }
     closeMenu(true);
   }
-  if (hoverable){
+  if (!touchFirst){
     bar.classList.add("custom-ver");
     verBtn.addEventListener("click", function(){ verMenu.hidden ? openMenu() : closeMenu(false); });
     verBtn.addEventListener("keydown", function(e){
