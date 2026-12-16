@@ -289,7 +289,7 @@
   }
   .sb-ver .chev{position:absolute; right:0.85rem; width:11px; height:11px; color:var(--gold-4); pointer-events:none;}
   .sb-toggle:hover, .sb-ver:hover{background:rgba(203,150,71,0.13);}
-  /* Computers: a parchment menu instead of the browser's white dropdown list */
+  /* A parchment menu instead of the browser's own dropdown list */
   .sb-ver-btn{display:none;}
   .custom-ver .sb-ver select{display:none;}
   .custom-ver .sb-ver-btn{display:block;}
@@ -667,7 +667,6 @@ window.KJV_URL = "kjv.json";</script>
   var ver = document.getElementById("ver");
   var hint = document.querySelector(".study-hint");
   var hoverable = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-  var touchFirst = window.matchMedia("(pointer:coarse)").matches;
 
   /* ---------------- Bible version ---------------- */
   var version = "ESV";
@@ -681,7 +680,7 @@ window.KJV_URL = "kjv.json";</script>
     syncVer();
   });
 
-  /* On computers, a styled menu replaces the browser's dropdown list (touch devices keep their own). */
+  /* A styled parchment menu replaces the browser's own dropdown list on every device. */
   var verBtn = document.getElementById("ver-btn"), verMenu = document.getElementById("ver-menu");
   var verOpts = [].slice.call(verMenu.querySelectorAll("li"));
   function syncVer(){
@@ -702,7 +701,7 @@ window.KJV_URL = "kjv.json";</script>
     if (ver.value !== v){ ver.value = v; ver.dispatchEvent(new Event("change")); }
     closeMenu(true);
   }
-  if (!touchFirst){
+  {
     bar.classList.add("custom-ver");
     verBtn.addEventListener("click", function(){ verMenu.hidden ? openMenu() : closeMenu(false); });
     verBtn.addEventListener("keydown", function(e){
@@ -717,7 +716,7 @@ window.KJV_URL = "kjv.json";</script>
       else if (e.key === "Escape"){ e.preventDefault(); closeMenu(true); }
       else if (e.key === "Tab"){ closeMenu(false); }
     });
-    document.addEventListener("mousedown", function(e){ if (!e.target.closest(".sb-ver")) closeMenu(false); });
+    document.addEventListener("pointerdown", function(e){ if (!e.target.closest(".sb-ver")) closeMenu(false); });
   }
   syncVer();
 
