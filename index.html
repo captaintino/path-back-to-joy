@@ -608,7 +608,7 @@ window.KJV_URL = "kjv.json";</script>
   var litSrc = null, cur = null, ticking = false;
   function pick(){
     var v = document.getElementById("verses");
-    if (!narrow() || !v.classList.contains("studying")) return false;
+    if (!narrow() || !v.classList.contains("studying") || STUDY.hush) return false;
     var moved = STUDY.pinnedFor();
     if (moved > window.innerHeight * 0.3){ STUDY.unpin(); cur = null; }
     if (STUDY.isBusy()) return false;
@@ -645,6 +645,7 @@ window.KJV_URL = "kjv.json";</script>
         web(st, false);
       });
     },
+    replay: function(st){ web(st, true); },
     onReveal: function(st){
       web(st, true);
       setTimeout(onScroll, 900);
@@ -873,7 +874,7 @@ window.KJV_URL = "kjv.json";</script>
 
   function srcOf(t){ return t && t.closest ? t.closest(".seg, .sub, .sn") : null; }
   verses.addEventListener("mouseover", function(e){
-    if (!on || !hoverable || pinned) return;
+    if (!on || !hoverable || pinned || STUDY.hush) return;
     var s = srcOf(e.target);
     if (s && s !== current){ current = s; light(s); }
   });
@@ -882,18 +883,32 @@ window.KJV_URL = "kjv.json";</script>
     var s = srcOf(e.relatedTarget);
     if (!s){ current = null; clearLit(); if (STUDY.onIdle) STUDY.onIdle(); }
   });
+  // Section 5 chips: scroll up to a section with nothing selected, then redraw its lines.
+  // Hover/scroll selection stays off until the reader moves the mouse, scrolls, taps or types.
+  function endHush(){
+    STUDY.hush = false;
+    ["wheel", "touchstart", "keydown", "mousemove"].forEach(function(ev){ window.removeEventListener(ev, onUserMove, true); });
+  }
+  function onUserMove(e){ if (e.type !== "mousemove" || e.movementX || e.movementY) endHush(); }
+  function jumpTo(dest){
+    if (!dest) return;
+    pinned = null; current = null; clearLit();
+    STUDY.hush = true;
+    var phone = window.matchMedia("(max-width:759px)").matches;
+    // Phone: the sticky pin already leaves room for the docked bar, so land the section's top edge just under the screen top.
+    var y = phone ? dest.getBoundingClientRect().top + window.scrollY - 14
+                  : dest.querySelector(".study-cap").getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 42;
+    scrollToY(y, function(){
+      clearLit();
+      if (dest.classList.contains("revealed") && STUDY.replay) STUDY.replay(dest);
+      ["wheel", "touchstart", "keydown", "mousemove"].forEach(function(ev){ window.addEventListener(ev, onUserMove, true); });
+    });
+  }
   verses.addEventListener("click", function(e){
     var go = e.target.closest("a.go");
     if (go){
       e.preventDefault();
-      var dest = document.getElementById("study-" + go.getAttribute("data-go"));
-      if (dest){
-        // Phone: the sticky pin already leaves room for the docked bar, so land the section's top edge just under the screen top.
-        var phone = window.matchMedia("(max-width:759px)").matches;
-        var y = phone ? dest.getBoundingClientRect().top + window.scrollY - 14
-                      : dest.querySelector(".study-cap").getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 42;
-        window.scrollTo({top:y, behavior:"smooth"});
-      }
+      jumpTo(document.getElementById("study-" + go.getAttribute("data-go")));
       return;
     }
     if (!on || e.target.closest(".ref")) return;
@@ -950,6 +965,7 @@ window.KJV_URL = "kjv.json";</script>
     var blocks = verses.querySelectorAll(".stanza.prayer"), anchor = null;
     blocks.forEach(function(b){ if (!anchor && b.getBoundingClientRect().bottom > 80) anchor = b; });
     on = false; pinned = null; current = null; clearLit();
+    endHush();
     if (io) io.disconnect();
     verses.querySelectorAll(".revealed").forEach(function(e){ e.classList.remove("revealed", "settled"); });
     root.classList.remove("studying-page");
