@@ -294,7 +294,7 @@
   .custom-ver .sb-ver select{display:none;}
   .custom-ver .sb-ver-btn{display:block;}
   .sb-menu{
-    position:absolute; right:0; bottom:calc(100% + 10px); min-width:13.5rem; margin:0; padding:0.35rem; list-style:none;
+    position:absolute; right:0; top:calc(100% + 10px); min-width:13.5rem; margin:0; padding:0.35rem; list-style:none;
     background:var(--parchment); border:1px solid #d8c89c; border-radius:14px;
     box-shadow:0 16px 36px rgba(23,27,38,0.22); z-index:90; animation:menuIn .16s ease;
   }
@@ -304,15 +304,14 @@
   .sb-menu li small{display:block; font-size:0.78rem; color:var(--ash); margin-top:0.1rem;}
   .sb-menu li:hover, .sb-menu li:focus{background:rgba(203,150,71,0.13);}
   .sb-menu li[aria-selected="true"]::after{content:"\2713"; color:var(--gold-4); font-weight:700;}
-  @keyframes menuIn{from{opacity:0; transform:translateY(6px);}}
+  @keyframes menuIn{from{opacity:0; transform:translateY(-6px);}}
   .sb-toggle:focus-visible, .sb-ver select:focus-visible, .sb-ver-btn:focus-visible{outline:2px solid var(--gold-3); outline-offset:-3px;}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
   .study-bar.floating{
-    position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom));
+    position:fixed; left:50%; top:max(14px, env(safe-area-inset-top));
     transform:translateX(-50%);
     box-shadow:0 12px 32px rgba(23,27,38,0.24), 0 1px 0 rgba(255,255,255,0.7) inset;
   }
-  footer{padding-bottom:7rem !important;}
 
   /* Study blocks are hidden until study mode */
   .verses .study, .verses .study-final, .verses .study-hint{display:none;}
@@ -457,7 +456,7 @@
     .verses.studying .stz-body > .notes{display:contents;}
     .verses.studying .pin{
       order:-2; position:sticky; top:0; z-index:6; background:var(--parchment);
-      margin:0 -1.5rem 1rem; padding:0.75rem 1.5rem 0.85rem;
+      margin:0 -1.5rem 1rem; padding:calc(0.75rem + var(--dock-h, 0px)) 1.5rem 0.85rem;
       box-shadow:0 10px 14px -12px rgba(23,27,38,0.35);
     }
     .verses.studying .pin .poem{font-size:1rem; line-height:1.42;}
@@ -720,16 +719,18 @@ window.KJV_URL = "kjv.json";</script>
   }
   syncVer();
 
-  /* The button starts between the intro and the poem title. Once that spot scrolls up past the
-     bottom of the screen, it stays docked at the bottom; scrolling back up, it rejoins its spot. */
+  /* The button starts between the intro and the poem title. Once that spot scrolls up to the
+     top of the screen, it stays docked at the top; scrolling back up, it rejoins its spot. */
   var launch = document.querySelector(".study-launch");
   var safe = document.createElement("div");
-  safe.style.cssText = "position:fixed;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+  safe.style.cssText = "position:fixed;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none";
   document.body.appendChild(safe);
   function dockBar(){
     var spot = launch.getBoundingClientRect().top + parseFloat(getComputedStyle(launch).paddingTop);
-    var dockAt = window.innerHeight - Math.max(14, safe.offsetHeight) - bar.offsetHeight;
-    bar.classList.toggle("floating", spot < dockAt);
+    var gap = Math.max(14, safe.offsetHeight), dock = spot < gap;
+    bar.classList.toggle("floating", dock);
+    /* room for the docked button above the phone's pinned stanza */
+    root.style.setProperty("--dock-h", dock ? (gap + bar.offsetHeight) + "px" : "0px");
   }
   window.addEventListener("scroll", dockBar, {passive:true});
   window.addEventListener("resize", dockBar);
@@ -912,7 +913,7 @@ window.KJV_URL = "kjv.json";</script>
     if (STUDY.onOpen) STUDY.onOpen();
     if (STUDY.layout) STUDY.layout();
     var first = verses.querySelector(".study-hint");
-    var y = first.getBoundingClientRect().top + window.scrollY - 28;
+    var y = first.getBoundingClientRect().top + window.scrollY - 28 - bar.offsetHeight - 14;
     scrollToY(y, function(){
       if (STUDY.layout) STUDY.layout();
       io = new IntersectionObserver(function(entries){
@@ -932,7 +933,7 @@ window.KJV_URL = "kjv.json";</script>
     toggle.setAttribute("aria-pressed", "false");
     label.textContent = "Bible Study";
     if (STUDY.onClose) STUDY.onClose();
-    if (anchor) window.scrollTo({top:anchor.getBoundingClientRect().top + window.scrollY - 60});
+    if (anchor) window.scrollTo({top:anchor.getBoundingClientRect().top + window.scrollY - 60 - bar.offsetHeight});
   }
   toggle.addEventListener("click", function(){ on ? closeStudy() : openStudy(); });
 
