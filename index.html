@@ -92,6 +92,8 @@
     font-size:1.02rem;
   }
 
+  .hero .updated{margin:1.4rem 0 0; font-size:0.72rem; letter-spacing:0.03em; color:#97a2b8;}
+
   /* ---------- Content shell ---------- */
   .shell{max-width:640px; margin:0 auto; padding:0 1.5rem;}
 
@@ -488,6 +490,7 @@
     <p class="kicker">A poem &amp; Bible study</p>
     <h1>The Path Back to Joy</h1>
     <p class="tag">A reliable walking path to guide our minds and hearts back to joy, regardless of our circumstances.</p>
+    <p class="updated" id="updated" hidden></p>
   </div>
 </header>
 
@@ -570,6 +573,15 @@
 
 <script>window.ESV_TEXT = {"2 Corinthians 12:8-10": "Three times I pleaded with the Lord about this, that it should leave me. But he said to me, \u201cMy grace is sufficient for you, for my power is made perfect in weakness.\u201d Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me. For the sake of Christ, then, I am content with weaknesses, insults, hardships, persecutions, and calamities. For when I am weak, then I am strong.", "Matthew 28:19-20": "Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you. And behold, I am with you always, to the end of the age.", "Daniel 2:17-23": "Then Daniel went to his house and made the matter known to Hananiah, Mishael, and Azariah, his companions, and told them to seek mercy from the God of heaven concerning this mystery, so that Daniel and his companions might not be destroyed with the rest of the wise men of Babylon. Then the mystery was revealed to Daniel in a vision of the night. Then Daniel blessed the God of heaven. Daniel answered and said: \u201cBlessed be the name of God forever and ever, to whom belong wisdom and might. He changes times and seasons; he removes kings and sets up kings; he gives wisdom to the wise and knowledge to those who have understanding; he reveals deep and hidden things; he knows what is in the darkness, and the light dwells with him. To you, O God of my fathers, I give thanks and praise, for you have given me wisdom and might, and have now made known to me what we asked of you, for you have made known to us the king\u2019s matter.\u201d", "Habakkuk 3:17-19": "Though the fig tree should not blossom, nor fruit be on the vines, the produce of the olive fail and the fields yield no food, the flock be cut off from the fold and there be no herd in the stalls, yet I will rejoice in the Lord; I will take joy in the God of my salvation. God, the Lord, is my strength; he makes my feet like the deer\u2019s; he makes me tread on my high places.", "Galatians 5:22-25": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control; against such things there is no law. And those who belong to Christ Jesus have crucified the flesh with its passions and desires. If we live by the Spirit, let us also keep in step with the Spirit.", "Ephesians 6:17-18": "And take the helmet of salvation, and the sword of the Spirit, which is the word of God, praying at all times in the Spirit, with all prayer and supplication. To that end, keep alert with all perseverance, making supplication for all the saints.", "1 John 4:9-10": "In this the love of God was made manifest among us, that God sent his only Son into the world, so that we might live through him. In this is love, not that we have loved God but that he loved us and sent his Son to be the propitiation for our sins.", "Romans 15:13": "May the God of hope fill you with all joy and peace in believing, so that by the power of the Holy Spirit you may abound in hope.", "Psalm 16:11": "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.", "Psalm 40": "This poem's author signs off with Psalm 40 \u2014 David's own song of waiting on the Lord, being lifted from the pit, and having a new song put in his mouth."};
 window.KJV_URL = "kjv.json";</script>
+<script>
+// "Last updated" = when this version of the page was published (the server's Last-Modified date).
+(function(){
+  var d = new Date(document.lastModified), el = document.getElementById("updated");
+  if (!el || isNaN(d)) return;
+  el.textContent = "Last updated " + d.toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"});
+  el.hidden = false;
+})();
+</script>
 <script>
 
 (function(){
